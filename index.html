@@ -82,4 +82,179 @@
             if (!url || url.trim() === "") return "https://via.placeholder.com/400?text=Sin+Foto";
             const idMatch = url.match(/[-\w]{25,}/);
             if (idMatch) {
-                return
+                return `https://lh3.googleusercontent.com/d/${idMatch[0]}`;
+            }
+            return url;
+        }
+
+        const studentsData = [
+            {
+                name: "José Ángel Pérez",
+                group: "2º CFGB",
+                photo: "https://drive.google.com/file/d/1UrmJBQ-ndJgcMs3QWwzf5WO2C0ajJIoP/view?usp=sharing", 
+                authorized: [
+                    { 
+                        name: "Antonio Manuel Cárdenas", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1IEDcykWT0QmpSqLQENavNVmleOsaj1A2/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Daniel Corrales", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1aID0EJnYN1qdqTwZddEj-OxfKEeWWyPz/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Yeray de la Calle", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/18o-y9Z6zNiODFo6dyVB7Uj1xH-GxOl2U/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Ignacio Encinas", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1p0P8NNgcaLLlUxaKwaH_NjvIsC3PM1A0/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Pablo Gómez", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1-E6m02fk-49vbUKbi8Bn80tYlPWkCkOs/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Jhoander Navarro", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1ocpiv0uYWWsdAOJ-MzBgcVSs0qs4OcLz/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Nahuel Oliva", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1b6SoAjK7IdIz170sUG6CeI7XnyL2wE0A/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Francisco José López", 
+                        group: "1º CFGB", 
+                        photo: "https://drive.google.com/file/d/1KRMydBnpM5yh8IxKvIgxfcdpi0Tu7-SM/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Rafael Matas", 
+                        group: "1º CFGB", 
+                        photo: "https://drive.google.com/file/d/1WUTjgeH3zu2yiYYNsA40jT5PkYWjjNH-/view?usp=sharing" 
+                    }
+                ] 
+            },
+            {
+                name: "Naiara Suárez",
+                group: "2º CFGB",
+                photo: "https://drive.google.com/file/d/1rgdEjD2TxHAH8aU9wkvDXE7EPcnd8sDw/view?usp=sharing",
+                authorized: [
+                    { 
+                        name: "Antonio Manuel Cárdenas", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1IEDcykWT0QmpSqLQENavNVmleOsaj1A2/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Daniel Corrales", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1aID0EJnYN1qdqTwZddEj-OxfKEeWWyPz/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Ignacio Encinas", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1p0P8NNgcaLLlUxaKwaH_NjvIsC3PM1A0/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Pablo Gómez", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1-E6m02fk-49vbUKbi8Bn80tYlPWkCkOs/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Jhoander Navarro", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1ocpiv0uYWWsdAOJ-MzBgcVSs0qs4OcLz/view?usp=sharing" 
+                    },
+                    { 
+                        name: "Nahuel Oliva", 
+                        group: "2º CFGB", 
+                        photo: "https://drive.google.com/file/d/1b6SoAjK7IdIz170sUG6CeI7XnyL2wE0A/view?usp=sharing" 
+                    }
+                ]
+            }
+        ];
+
+        function renderGrid() {
+            const grid = document.getElementById('gridStudents');
+            grid.innerHTML = "";
+            
+            studentsData.forEach(student => {
+                const card = document.createElement('div');
+                card.className = "student-card bg-white p-3 rounded-[2.5rem] shadow-xl border-2 border-white cursor-pointer w-[calc(50%-0.75rem)] sm:w-56 md:w-60";
+                card.innerHTML = `
+                    <div class="aspect-square w-full relative mb-3">
+                        <img src="${cleanDriveLink(student.photo)}" class="absolute inset-0 w-full h-full object-cover rounded-[2rem] bg-slate-100" onerror="this.src='https://via.placeholder.com/400?text=Error+Foto'">
+                    </div>
+                    <div class="text-center pb-2">
+                        <p class="font-bold text-slate-800 text-sm">${student.name}</p>
+                        <p class="text-[10px] text-blue-500 font-bold uppercase tracking-tighter">${student.group}</p>
+                    </div>
+                `;
+                card.onclick = () => openModal(student);
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(student) {
+            const content = document.getElementById('modalContent');
+            content.innerHTML = "";
+
+            const header = document.createElement('div');
+            header.className = "bg-blue-600 p-6 rounded-[2.5rem] shadow-lg text-center mx-1";
+            header.innerHTML = `
+                <p class="text-blue-100 text-[10px] font-black uppercase tracking-widest mb-1">Autorizados por:</p>
+                <h2 class="text-2xl font-extrabold text-white leading-tight">${student.name}</h2>
+            `;
+            content.appendChild(header);
+
+            if (student.authorized.length === 0) {
+                const solo = document.createElement('div');
+                solo.className = "bg-white p-8 rounded-[3rem] text-center shadow-xl border border-slate-100 mx-1";
+                solo.innerHTML = `
+                    <div class="bg-blue-50 text-blue-500 p-4 rounded-full inline-block mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <p class="font-bold text-slate-500">Este alumno sale solo</p>
+                `;
+                content.appendChild(solo);
+            } else {
+                const gridContainer = document.createElement('div');
+                gridContainer.className = "flex flex-wrap justify-center gap-3 mx-1";
+
+                student.authorized.forEach(minor => {
+                    const minorDiv = document.createElement('div');
+                    minorDiv.className = "bg-white p-3 rounded-[2.5rem] shadow-lg border border-blue-50 flex flex-col items-center text-center w-[calc(50%-0.375rem)]";
+                    minorDiv.innerHTML = `
+                        <div class="aspect-square w-full mb-2 relative">
+                            <img src="${cleanDriveLink(minor.photo)}" class="w-full h-full object-cover rounded-[2rem] bg-slate-50 shadow-inner" onerror="this.src='https://via.placeholder.com/400?text=Error+Foto'">
+                        </div>
+                        <div class="text-center pb-2 w-full">
+                            <p class="font-bold text-slate-800 text-sm leading-tight mb-1">${minor.name}</p>
+                            <p class="text-[10px] font-extrabold text-blue-500 bg-blue-50 inline-block px-3 py-1 rounded-full uppercase tracking-tighter">${minor.group}</p>
+                        </div>
+                    `;
+                    gridContainer.appendChild(minorDiv);
+                });
+                content.appendChild(gridContainer);
+            }
+
+            document.getElementById('modalDetails').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalDetails').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        renderGrid();
+    </script>
+</body>
+</html>
